@@ -4,8 +4,8 @@
 
 You will do four things:
 
-1. [Build the app](#1-build-the-app) (one command)
-2. [Connect it to your AI](#2-connect-it-to-your-ai) (one command)
+1. [Build the app](#1-build-the-app)
+2. [Connect it to your AI](#2-connect-it-to-your-ai)
 3. [Let Logic see it](#3-let-logic-see-it) (a few clicks in Logic, once)
 4. [Check it works](#4-check-it-works) (ask the agent to run `logic_health`)
 
@@ -35,18 +35,10 @@ xcode-select --install
 
 ## 1. Build the app
 
-For the installer, paste this into Terminal. It downloads the installer and builds its pinned release locally:
+Build the fork’s main branch for the combined Logic Pro 13 fixes. The upstream Homebrew formula and pinned installer install a different build. If you downloaded the [ZIP](https://github.com/bdanmo/logician-mcp/archive/refs/heads/main.zip), open Terminal in the extracted folder and run only the last line.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BanneBanning/logician-mcp/main/packaging/install.sh | bash
-```
-
-After installation, run `command -v logician` and copy the resulting path for step 2. If the installer says its destination is outside your PATH, follow the printed instructions first.
-
-For a manual build, use the release tag below. Build time varies:
-
-```bash
-git clone --branch v1.0.0-beta.1 --depth 1 https://github.com/BanneBanning/logician-mcp.git
+git clone --depth 1 https://github.com/bdanmo/logician-mcp.git
 cd logician-mcp
 swift build -c release
 ```
@@ -102,7 +94,7 @@ claude mcp list
 Two ways. As an **extension** (the repo ships a `gemini-extension.json`, so Gemini clones it for you — but the build in step 1 still has to happen, inside the extension folder):
 
 ```bash
-gemini extensions install https://github.com/BanneBanning/logician-mcp
+gemini extensions install https://github.com/bdanmo/logician-mcp
 cd ~/.gemini/extensions/logician && swift build -c release
 ```
 

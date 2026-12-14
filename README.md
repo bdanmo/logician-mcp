@@ -2,17 +2,29 @@
 
 <img src="docs/assets/banner.svg" alt="Logician — hands and ears for AI agents in Logic Pro" width="880"/>
 
-# Logician
+# Logician for Logic Pro 13
 
 **Give your AI agent hands and ears in Logic Pro.**
 
 [![macOS](https://img.shields.io/badge/macOS-14.5%2B-black?logo=apple)](#quick-start)
-[![Release](https://img.shields.io/badge/release-v1.0.0--beta.1-f5a623)](CHANGELOG.md)
+[![Fork](https://img.shields.io/badge/Logic_Pro-13.0.1-3272c2)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 [See what it can do](#what-you-can-ask) · [Install](#quick-start) · [Agent guide](docs/AGENT-GUIDE.md)
 
 </div>
+
+## Logic Pro 13 fixes in this fork
+
+This community fork of [Logician](https://github.com/BanneBanning/logician-mcp) includes all three changes on **main**. [Download the source ZIP](https://github.com/bdanmo/logician-mcp/archive/refs/heads/main.zip) or clone the repository below. One build includes all three fixes.
+
+| What changed | Verified on English Logic Pro 13.0.1 | Upstream review |
+| --- | --- | --- |
+| Transport and playhead | Read the wrapped transport display, move the stopped playhead and verify its return. | [#4](https://github.com/BanneBanning/logician-mcp/pull/4) |
+| Track selection | Four direct moves took 0.27–0.42 seconds each with the header and Inspector in agreement. A guarded Mackie Control retry remains available. | [#5](https://github.com/BanneBanning/logician-mcp/pull/5) |
+| Sends and plug-ins | Read two sends per strip separately from inserts. Keep a corroborated unavailable plug-in slot occupied and recheck transient display mismatches. | [#6](https://github.com/BanneBanning/logician-mcp/pull/6) |
+
+Checks on 2026-12-13 used a working mix. The plug-in checks covered readback only. Test insert changes in a duplicate project. These changes are specific to this fork until adopted upstream.
 
 Logician connects your AI agent to Apple Logic Pro. Your agent can listen to an actual render of your song, inspect its tracks and plugins, suggest an edit, and listen again after making the changes you approve. It's open source and runs on your Mac.
 
@@ -28,13 +40,16 @@ The conversation is grounded in your actual session: the agent works with the so
 
 ### 1. Install
 
-With Homebrew already installed, paste this into Terminal:
+For a ZIP download, open Terminal in the extracted folder and start at `swift build`. To clone and build, run all four lines.
 
 ```bash
-brew install bannebanning/logician/logician
+git clone --depth 1 https://github.com/bdanmo/logician-mcp.git
+cd logician-mcp
+swift build -c release
+echo "$PWD/.build/release/logician"
 ```
 
-This builds Logician on your Mac; build time varies. **No Homebrew?** Follow the [installer or manual-build instructions](docs/INSTALL.md#1-build-the-app).
+Use the printed absolute path as the MCP command. Keep the build folder in place so the bundled resources remain beside the executable. The original Homebrew formula and pinned release installer target upstream. [Detailed setup](docs/INSTALL.md#1-build-the-app).
 
 ### 2. Connect your AI and Logic
 
@@ -77,7 +92,7 @@ Bounces and previews are stored in `~/Library/Application Support/Logician/captu
 
 ## Beta and compatibility
 
-This is **v1.0.0-beta.1**. The repository records live checks on **Logic Pro 12.3.1 with the English interface**. Automated tests exercise behavior without operating Logic; they cannot establish compatibility with every session, plugin or audio setup.
+This fork retains the upstream **v1.0.0-beta.1** version string. Check your MCP executable path to identify your build. The repository records live checks on **Logic Pro 12.3.1 with the English interface**. Automated tests exercise behavior without operating Logic; they cannot establish compatibility with every session, plugin or audio setup.
 
 - Other Logic versions and languages are **best-effort**.
 - Tempo curves are read as steps because Logic does not expose their shape.

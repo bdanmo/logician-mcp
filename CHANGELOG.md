@@ -6,6 +6,9 @@
   Read the window toolbar and its wrapped Transport Display while retaining
   the older Control Bar group lookup.
 
+- Track selection works on Logic Pro 13.0.1 when the header group accepts a
+  selection without moving it. Logician reads the focus button’s help before
+  pressing it, verifies the result and can retry via Mackie Control.
 - Homebrew installs the project-template resource bundle alongside the executable.
   Installer guidance uses the supported setup steps, checks link failures, and
   refuses to replace an unrelated executable.
@@ -28,6 +31,9 @@
 - Stem export stops after a failed solo restoration and preserves completed file
   details. Verification requires evidence of a clear initial and final solo state.
 - Audio input conversion handles extreme numeric values without crashing.
+- Tracks with multiple sends report each destination and level separately
+  from inserts. The plug-in browser rechecks transient LCD rows and keeps
+  a corroborated bypassed placeholder occupied.
 - Onboarding distinguishes rendered audio, client forwarding, model understanding,
   client-controlled approval and limited readback verification. Public diagnostics
   guidance uses the redacted doctor report.
